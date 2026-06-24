@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://gaiacode.vercel.app/sitemap-index.xml

@@ -1,0 +1,64 @@
+---
+import { SITE, NAV_LINKS } from "../consts";
+---
+
+<header class="sticky top-0 z-50 border-b border-slate-200 bg-white/80 backdrop-blur-md">
+  <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+    <a href="/" class="flex items-center gap-2 text-xl font-bold text-primary">
+      <img src="/logo.png" alt={SITE.name} class="h-8 w-auto" />
+      {SITE.name}
+    </a>
+
+    <nav class="hidden md:flex md:items-center md:gap-8">
+      {NAV_LINKS.map((link) => (
+        <a
+          href={link.href}
+          class="text-sm font-medium text-slate-600 transition hover:text-primary"
+        >
+          {link.label}
+        </a>
+      ))}
+      <a
+        href="/contacto"
+        class="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white transition hover:bg-primary-light"
+      >
+        Cotiza ahora
+      </a>
+    </nav>
+
+    <button id="menu-toggle" class="flex flex-col gap-1.5 md:hidden" aria-label="Abrir menú">
+      <span class="block h-0.5 w-6 rounded bg-slate-700 transition"></span>
+      <span class="block h-0.5 w-6 rounded bg-slate-700 transition"></span>
+      <span class="block h-0.5 w-6 rounded bg-slate-700 transition"></span>
+    </button>
+  </div>
+
+  <div id="mobile-menu" class="hidden border-t border-slate-200 bg-white px-4 pb-4 md:hidden">
+    <nav class="flex flex-col gap-3 pt-4">
+      {NAV_LINKS.map((link) => (
+        <a
+          href={link.href}
+          class="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-primary"
+        >
+          {link.label}
+        </a>
+      ))}
+      <a
+        href="/contacto"
+        class="mt-2 rounded-lg bg-primary px-4 py-2 text-center text-sm font-semibold text-white"
+      >
+        Cotiza ahora
+      </a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.getElementById("menu-toggle");
+  const menu = document.getElementById("mobile-menu");
+  if (toggle && menu) {
+    toggle.addEventListener("click", () => {
+      menu.classList.toggle("hidden");
+    });
+  }
+</script>

@@ -1,0 +1,26 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ServiceCard from "../../components/ServiceCard.astro";
+import { servicios } from "../../data/servicios";
+---
+
+<BaseLayout title="Servicios" description="Conoce todos los servicios que ofrecemos para transformar tu institución educativa con tecnología.">
+  <section class="bg-gradient-to-br from-slate-50 via-blue-50 to-emerald-50 py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-2xl text-center">
+        <h1 class="text-4xl font-extrabold text-slate-900">Nuestros Servicios</h1>
+        <p class="mt-4 text-lg text-slate-600">
+          Soluciones integrales de tecnología educativa para potenciar el aprendizaje y la gestión institucional.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {servicios.map((s) => <ServiceCard servicio={s} />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
